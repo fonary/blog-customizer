@@ -1,4 +1,4 @@
-import { CSSProperties } from 'react';
+import { useState, CSSProperties } from 'react';
 import clsx from 'clsx';
 
 import { Article } from '../article/Article';
@@ -8,6 +8,10 @@ import { defaultArticleState } from './../../constants/articleProps';
 import styles from './app.module.scss';
 
 export const App = () => {
+	const [isFormOpen, setIsFormOpen] = useState(false);
+	const toggleForm = () => {
+		setIsFormOpen((prev) => !prev);
+	};
 	return (
 		<main
 			className={clsx(styles.main)}
@@ -20,7 +24,7 @@ export const App = () => {
 					'--bg-color': defaultArticleState.backgroundColor.value,
 				} as CSSProperties
 			}>
-			<ArticleParamsForm />
+			<ArticleParamsForm isOpen={isFormOpen} onToggle={toggleForm} />
 			<Article />
 		</main>
 	);
