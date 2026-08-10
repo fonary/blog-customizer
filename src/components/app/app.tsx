@@ -11,11 +11,21 @@ import {
 import styles from './app.module.scss';
 
 export const App = () => {
-	const [isFormOpen, setIsFormOpen] = useState(false);
-	const articleState: ArticleStateType = { ...defaultArticleState };
+	const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
+
+	const defaultState: ArticleStateType = { ...defaultArticleState };
+
+	const [articleState, setArticleState] =
+		useState<ArticleStateType>(defaultState);
+
 	const toggleForm = () => {
 		setIsFormOpen((prev) => !prev);
 	};
+
+	const handleReset = () => {
+		setArticleState(defaultState);
+	};
+
 	return (
 		<main
 			className={clsx(styles.main)}
@@ -31,7 +41,9 @@ export const App = () => {
 			<ArticleParamsForm
 				isOpen={isFormOpen}
 				onToggle={toggleForm}
+				onReset={handleReset}
 				articleState={articleState}
+				setArticleState={setArticleState}
 			/>
 			<Article />
 		</main>
