@@ -11,17 +11,11 @@ import {
 import styles from './app.module.scss';
 
 export const App = () => {
-	const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
-
 	const defaultState: ArticleStateType = { ...defaultArticleState };
 
 	const [articleState, setArticleState] = useState<ArticleStateType>({
 		...defaultState,
 	});
-
-	const toggleForm = () => {
-		setIsFormOpen((prev) => !prev);
-	};
 
 	return (
 		<main
@@ -36,8 +30,6 @@ export const App = () => {
 				} as CSSProperties
 			}>
 			<ArticleParamsForm
-				isOpen={isFormOpen}
-				onToggle={toggleForm}
 				defaultState={{ ...defaultState }}
 				setArticleState={setArticleState}
 			/>

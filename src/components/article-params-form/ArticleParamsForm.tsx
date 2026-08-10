@@ -15,24 +15,26 @@ import { Select } from 'src/ui/select';
 import { Text } from 'src/ui/text';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 interface ArticleParamsFormProps {
-	isOpen: boolean;
-	onToggle: () => void;
 	defaultState: ArticleStateType;
 	setArticleState: (value: ArticleStateType) => void;
 }
 
 export const ArticleParamsForm = ({
-	isOpen,
-	onToggle,
 	defaultState,
 	setArticleState,
 }: ArticleParamsFormProps) => {
 	const [formState, setFormState] = useState<ArticleStateType>({
 		...defaultState,
 	});
+
+	const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
+
+	const toggleForm = () => {
+		setIsFormOpen((prev) => !prev);
+	};
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -45,11 +47,40 @@ export const ArticleParamsForm = ({
 		setFormState({ ...defaultState });
 	};
 
+	const asideRef = useRef<HTMLElement>(null);
+	const arrowRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (!isFormOpen) return;
+
+		const handleClickOutside = (e: MouseEvent) => {
+			const target = e.target as Node;
+			const isClickInsideAside = asideRef.current?.contains(target);
+			const isClickOnArrow = arrowRef.current?.contains(target);
+
+			if (!isClickInsideAside && !isClickOnArrow) {
+				setIsFormOpen(false);
+			}
+		};
+
+		document.addEventListener('mousedown', handleClickOutside);
+
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside);
+		};
+	}, [isFormOpen]);
+
 	return (
 		<>
-			<ArrowButton isOpen={isOpen} onClick={onToggle} />
+			<div ref={arrowRef}>
+				<ArrowButton isOpen={isFormOpen} onClick={toggleForm} />
+			</div>
+
 			<aside
-				className={clsx(styles.container, { [styles.container_open]: isOpen })}>
+				ref={asideRef}
+				className={clsx(styles.container, {
+					[styles.container_open]: isFormOpen,
+				})}>
 				<form
 					className={styles.form}
 					onSubmit={handleSubmit}
