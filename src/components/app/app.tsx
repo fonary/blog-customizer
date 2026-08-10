@@ -15,15 +15,12 @@ export const App = () => {
 
 	const defaultState: ArticleStateType = { ...defaultArticleState };
 
-	const [articleState, setArticleState] =
-		useState<ArticleStateType>(defaultState);
+	const [articleState, setArticleState] = useState<ArticleStateType>({
+		...defaultState,
+	});
 
 	const toggleForm = () => {
 		setIsFormOpen((prev) => !prev);
-	};
-
-	const handleReset = () => {
-		setArticleState(defaultState);
 	};
 
 	return (
@@ -41,8 +38,7 @@ export const App = () => {
 			<ArticleParamsForm
 				isOpen={isFormOpen}
 				onToggle={toggleForm}
-				onReset={handleReset}
-				articleState={articleState}
+				defaultState={{ ...defaultState }}
 				setArticleState={setArticleState}
 			/>
 			<Article />

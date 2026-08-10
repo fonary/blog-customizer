@@ -20,23 +20,29 @@ import { useState } from 'react';
 interface ArticleParamsFormProps {
 	isOpen: boolean;
 	onToggle: () => void;
-	onReset: () => void;
-	articleState: ArticleStateType;
+	defaultState: ArticleStateType;
 	setArticleState: (value: ArticleStateType) => void;
 }
 
 export const ArticleParamsForm = ({
 	isOpen,
 	onToggle,
-	onReset,
-	articleState,
+	defaultState,
 	setArticleState,
 }: ArticleParamsFormProps) => {
-	const [formState, setFormState] = useState<ArticleStateType>(articleState);
+	const [formState, setFormState] = useState<ArticleStateType>({
+		...defaultState,
+	});
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
 		setArticleState({ ...formState });
+	};
+
+	const handleReset = (e: React.FormEvent) => {
+		e.preventDefault();
+		setArticleState({ ...defaultState });
+		setFormState({ ...defaultState });
 	};
 
 	return (
@@ -44,7 +50,10 @@ export const ArticleParamsForm = ({
 			<ArrowButton isOpen={isOpen} onClick={onToggle} />
 			<aside
 				className={clsx(styles.container, { [styles.container_open]: isOpen })}>
-				<form className={styles.form} onSubmit={handleSubmit}>
+				<form
+					className={styles.form}
+					onSubmit={handleSubmit}
+					onReset={handleReset}>
 					<Text as={'h2'} size={31} weight={800} uppercase>
 						Задайте параметры
 					</Text>
@@ -83,7 +92,7 @@ export const ArticleParamsForm = ({
 						}
 					/>
 					<Select
-						selected={articleState.contentWidth}
+						selected={formState.contentWidth}
 						options={contentWidthArr}
 						title='ширина контента'
 						onChange={(value) =>
@@ -91,12 +100,7 @@ export const ArticleParamsForm = ({
 						}
 					/>
 					<div className={styles.bottomContainer}>
-						<Button
-							title='Сбросить'
-							htmlType='reset'
-							type='clear'
-							onClick={onReset}
-						/>
+						<Button title='Сбросить' htmlType='reset' type='clear' />
 						<Button title='Применить' htmlType='submit' type='apply' />
 					</div>
 				</form>
