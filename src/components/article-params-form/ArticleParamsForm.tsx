@@ -10,6 +10,7 @@ import {
 	backgroundColors,
 	contentWidthArr,
 	fontSizeOptions,
+	OptionType,
 } from 'src/constants/articleProps';
 import { Select } from 'src/ui/select';
 import { Text } from 'src/ui/text';
@@ -45,6 +46,15 @@ export const ArticleParamsForm = ({
 		e.preventDefault();
 		setArticleState({ ...defaultState });
 		setFormState({ ...defaultState });
+	};
+
+	const updateFormField = (field: keyof ArticleStateType) => {
+		return (value: OptionType) => {
+			setFormState((prev) => ({
+				...prev,
+				[field]: value,
+			}));
+		};
 	};
 
 	const asideRef = useRef<HTMLElement>(null);
@@ -92,43 +102,33 @@ export const ArticleParamsForm = ({
 						selected={formState.fontFamilyOption}
 						options={fontFamilyOptions}
 						title='шрифт'
-						onChange={(value) =>
-							setFormState({ ...formState, fontFamilyOption: value })
-						}
+						onChange={updateFormField('fontFamilyOption')}
 					/>
 					<RadioGroup
 						name='font-size'
 						options={fontSizeOptions}
 						selected={formState.fontSizeOption}
 						title='размер шрифта'
-						onChange={(value) =>
-							setFormState({ ...formState, fontSizeOption: value })
-						}
+						onChange={updateFormField('fontSizeOption')}
 					/>
 					<Select
 						selected={formState.fontColor}
 						options={fontColors}
 						title='цвет шрифта'
-						onChange={(value) =>
-							setFormState({ ...formState, fontColor: value })
-						}
+						onChange={updateFormField('fontColor')}
 					/>
 					<Separator />
 					<Select
 						selected={formState.backgroundColor}
 						options={backgroundColors}
 						title='цвет фона'
-						onChange={(value) =>
-							setFormState({ ...formState, backgroundColor: value })
-						}
+						onChange={updateFormField('backgroundColor')}
 					/>
 					<Select
 						selected={formState.contentWidth}
 						options={contentWidthArr}
 						title='ширина контента'
-						onChange={(value) =>
-							setFormState({ ...formState, contentWidth: value })
-						}
+						onChange={updateFormField('contentWidth')}
 					/>
 					<div className={styles.bottomContainer}>
 						<Button title='Сбросить' htmlType='reset' type='clear' />
